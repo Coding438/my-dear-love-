@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You My Love Mishal ❤️</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap');
+
+:root {
+  --rose:#e9a0b8; --cream:#fff7f3; --wine:#4a1d2c; --glass:rgba(255,255,255,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden}
+body{
+  font-family:"DM Sans",sans-serif;color:var(--cream);
+  background:
+    radial-gradient(circle at 20% 15%,rgba(221,124,157,.20),transparent 32%),
+    radial-gradient(circle at 80% 80%,rgba(118,52,78,.35),transparent 35%),
+    linear-gradient(135deg,#120b10,#28121c 48%,#10090d);
+}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at center,transparent 35%,rgba(0,0,0,.45));z-index:0}
+.section{
+  position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  opacity:0;pointer-events:none;transform:scale(.97);transition:opacity .9s ease,transform 1s cubic-bezier(.2,.8,.2,1);
+  z-index:1;padding:24px;
+}
+.section.active{opacity:1;pointer-events:auto;transform:scale(1);z-index:10}
+.noise{position:fixed;inset:0;opacity:.035;pointer-events:none;z-index:20;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E")}
+
+.eyebrow{font-size:.72rem;letter-spacing:.35em;text-transform:uppercase;color:#e8bdca;margin-bottom:18px}
+.serif{font-family:"Cormorant Garamond",serif}
+.hero-title{font:600 clamp(3rem,8vw,6.5rem)/.82 "Cormorant Garamond",serif;text-align:center;letter-spacing:-.04em}
+.hero-title span{display:block;font-style:italic;color:#e9a0b8;font-weight:400}
+.hero-sub{margin:24px 0 38px;color:#d6bdc5;font-size:.95rem;letter-spacing:.08em}
+
+.start-btn,.next-btn{
+  border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;
+  padding:15px 30px;border-radius:999px;cursor:pointer;backdrop-filter:blur(16px);
+  font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;transition:.35s;box-shadow:0 10px 40px rgba(0,0,0,.25)
+}
+.start-btn:hover,.next-btn:hover{background:#f1b2c5;color:#33131f;transform:translateY(-3px);box-shadow:0 16px 45px rgba(233,160,184,.25)}
+
+.orbit{position:absolute;width:430px;height:430px;border:1px solid rgba(233,160,184,.12);border-radius:50%;animation:spin 18s linear infinite}
+.orbit:before,.orbit:after{content:"♡";position:absolute;color:#e9a0b8;font-size:22px}
+.orbit:before{top:-11px;left:50%} .orbit:after{bottom:-11px;right:20%}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+#stage-balloons{overflow:hidden}
+.balloon-title{position:absolute;top:10%;text-align:center;z-index:3}
+.balloon-title h2{font:600 clamp(2.3rem,5vw,4.5rem) "Cormorant Garamond";}
+.balloon-title p{color:#cdb9c0;margin-top:10px}
+.balloon-container{position:absolute;inset:0}
+.balloon{position:absolute;width:88px;height:106px;border-radius:50% 50% 46% 46%;cursor:pointer;filter:drop-shadow(0 18px 22px rgba(0,0,0,.25));transition:.25s;animation:drift 4s ease-in-out infinite alternate}
+.balloon:after{content:"";position:absolute;bottom:-36px;left:50%;height:36px;border-left:1px solid rgba(255,255,255,.35)}
+.balloon:hover{transform:scale(1.08)}
+.balloon.popped{animation:pop .45s forwards}
+@keyframes drift{to{transform:translateY(-25px) rotate(4deg)}}
+@keyframes pop{50%{transform:scale(1.35);opacity:.6}100%{transform:scale(0);opacity:0}}
+
+/* ========== REALISTIC ANIMATED CAKE ========== */
+.cake-instruction{font-size:.75rem;letter-spacing:.25em;text-transform:uppercase;color:#d8bdc7;margin-bottom:22px;text-align:center;min-height:1.2em}
+.cake-scene{
+  position:relative;width:min(560px,96vw);height:440px;
+  display:flex;justify-content:center;align-items:flex-end;padding-bottom:78px;
+}
+.cake-plate{
+  position:absolute;bottom:62px;left:50%;transform:translateX(-50%);
+  width:min(380px,86vw);height:28px;border-radius:50%;
+  background:radial-gradient(ellipse at center,#f5e6ea 0%,#d4a5b5 40%,#9e6b7c 100%);
+  box-shadow:0 8px 24px rgba(0,0,0,.4), inset 0 2px 6px rgba(255,255,255,.35);
+  z-index:1;
+}
+.cake{
+  position:relative;width:min(320px,74vw);height:210px;
+  filter:drop-shadow(0 22px 32px rgba(0,0,0,.5));
+  animation:cakeFloat 4s ease-in-out infinite;
+  z-index:3;
+}
+
+/* Frosting top – realistic dome */
+.cake-top{
+  position:absolute;left:-6%;right:-6%;top:-28px;height:62px;
+  border-radius:50%;
+  background:
+    radial-gradient(ellipse 80% 70% at 35% 30%,#fffefc 0%,#ffe8ef 35%,#f5c0d0 70%,#d88a9e 100%);
+  box-shadow:
+    inset 0 -10px 18px rgba(120,40,65,.18),
+    inset 0 6px 12px rgba(255,255,255,.45),
+    0 6px 16px rgba(0,0,0,.2);
+  z-index:6;
+}
+.cake-top::before{
+  content:"";position:absolute;inset:8px 12% 18px;border-radius:50%;
+  background:radial-gradient(ellipse at 40% 40%,rgba(255,255,255,.55),transparent 70%);
+  pointer-events:none;
+}
+
+/* Layered cake body with realistic sponge + frosting sides */
+.cake-body{position:absolute;left:0;right:0;top:22px;bottom:0;border-radius:0 0 22px 22px;overflow:hidden;z-index:4}
+.cake-layer{
+  position:absolute;left:0;right:0;height:58px;
+  background:
+    linear-gradient(180deg,
+      #f0b8c8 0%,
+      #e08aa3 18%,
+      #c45d7a 55%,
+      #a94466 100%);
+  box-shadow:
+    inset 0 4px 0 rgba(255,255,255,.22),
+    inset 0 -6px 10px rgba(70,20,40,.25);
+}
+.layer1{top:0}
+.layer2{top:58px;background:linear-gradient(180deg,#e8a8bc 0%,#d47a95 20%,#b85372 55%,#943a58 100%)}
+.layer3{top:116px;height:72px;border-radius:0 0 20px 20px;background:linear-gradient(180deg,#dfa0b4 0%,#c96e8c 18%,#a84b6a 55%,#85324e 100%)}
+
+/* Horizontal frosting ridges between layers */
+.frost-ridge{
+  position:absolute;left:-2%;right:-2%;height:14px;z-index:5;
+  background:linear-gradient(180deg,#fff8fa,#f8d4e0 40%,#efb8c8);
+  border-radius:6px;
+  box-shadow:0 2px 4px rgba(0,0,0,.12), inset 0 1px 2px rgba(255,255,255,.6);
+}
+.r1{top:52px}.r2{top:110px}
+
+/* Cream drips – more organic */
+.cream-drip{
+  position:absolute;top:28px;z-index:7;
+  width:42px;height:52px;
+  background:linear-gradient(180deg,#fff9fb 0%,#ffe4ec 60%,#f5c8d6);
+  border-radius:0 0 50% 50% / 0 0 70% 70%;
+  box-shadow:2px 4px 8px rgba(0,0,0,.12), inset -2px 0 4px rgba(255,255,255,.5);
+}
+.d1{left:12%;width:38px;height:48px;animation:dripSway 3.2s ease-in-out infinite}
+.d2{left:38%;width:46px;height:58px;animation:dripSway 3.8s ease-in-out infinite .4s}
+.d3{left:62%;width:36px;height:44px;animation:dripSway 2.9s ease-in-out infinite .8s}
+.d4{right:10%;width:40px;height:50px;animation:dripSway 3.5s ease-in-out infinite .2s}
+@keyframes dripSway{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.04)}}
+
+/* Berries / cherries on top */
+.berry{
+  position:absolute;z-index:8;display:grid;place-items:center;
+  width:22px;height:22px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#ff6b8a,#c41e3a 60%,#8b0a1e);
+  box-shadow:0 3px 6px rgba(0,0,0,.3), inset 0 -2px 4px rgba(0,0,0,.25);
+  animation:berryPulse 1.8s ease-in-out infinite;
+}
+.berry::after{content:"✦";font-size:9px;color:rgba(255,255,255,.7);transform:translateY(-1px)}
+.b1{left:18%;top:6px}.b2{left:42%;top:-4px;animation-delay:.25s}.b3{left:62%;top:4px;animation-delay:.5s}
+.b4{right:16%;top:10px;animation-delay:.7s}
+
+/* Candles – more realistic */
+.candle{
+  position:absolute;z-index:10;top:48px;
+  width:14px;height:68px;border-radius:4px 4px 2px 2px;
+  background:
+    repeating-linear-gradient(135deg,#fff5f7 0 7px,#e8a0b5 7px 14px),
+    linear-gradient(90deg,transparent 20%,rgba(255,255,255,.4) 50%,transparent 80%);
+  box-shadow:inset 2px 0 3px rgba(255,255,255,.6), 2px 4px 10px rgba(0,0,0,.2);
+  animation:candleSway 2.4s ease-in-out infinite;
+}
+.c1{left:28%}.c2{left:46%;top:38px;height:74px;animation-delay:.3s}.c3{right:26%;animation-delay:.55s}
+.candle::before{
+  content:"";position:absolute;top:-6px;left:50%;transform:translateX(-50%);
+  width:3px;height:8px;background:#5a3a2a;border-radius:1px;
+}
+
+/* Flame */
+.flame{
+  position:absolute;left:50%;top:-36px;width:18px;height:28px;
+  transform:translateX(-50%);
+  background:radial-gradient(circle at 50% 75%,#fff8d0 0 18%,#ffc45a 35%,#ff7b3a 65%,#e83a20 100%);
+  border-radius:50% 50% 40% 40% / 60% 60% 40% 40%;
+  box-shadow:0 0 14px #ffb84a, 0 0 28px rgba(255,140,60,.7), 0 0 40px rgba(255,100,40,.35);
+  animation:flameDance .18s infinite alternate;
+  filter:blur(.3px);
+}
+.flame::after{
+  content:"";position:absolute;left:50%;bottom:4px;transform:translateX(-50%);
+  width:8px;height:12px;border-radius:50%;
+  background:radial-gradient(circle,#fff 0%,#ffe8a0 70%,transparent);
+  opacity:.9;
+}
+.smoke{
+  position:absolute;top:-42px;left:50%;width:10px;height:10px;border-radius:50%;
+  background:#c8c0c0;opacity:0;transform:translateX(-50%);
+}
+.flame.blown{animation:none;transform:translateX(-50%) scale(.3);opacity:0;transition:.35s ease-out}
+
+/* Cake slice */
+.cake-slice{
+  position:absolute;z-index:9;right:10px;bottom:0;
+  width:78px;height:155px;border-radius:0 0 16px 0;
+  background:
+    linear-gradient(90deg,#a34d68 0%,#c97a92 40%,#e0a0b4 100%);
+  transform-origin:left bottom;
+  transition:transform 1.1s cubic-bezier(.2,.8,.2,1), box-shadow 1.1s;
+  box-shadow:inset 4px 0 8px rgba(0,0,0,.15);
+}
+.cake-slice.cut{
+  transform:translate(92px,-18px) rotate(12deg);
+  box-shadow:-18px 12px 28px rgba(0,0,0,.3);
+}
+
+/* Cut button */
+.cut-btn{
+  position:absolute;bottom:0;z-index:15;
+  border:1px solid rgba(255,255,255,.28);
+  background:linear-gradient(135deg,#f0a8c0,#c45d7e);
+  color:#fff;padding:15px 32px;border-radius:999px;
+  font:600 .8rem "DM Sans";letter-spacing:.14em;text-transform:uppercase;
+  cursor:pointer;box-shadow:0 12px 36px rgba(140,50,80,.4);
+  transition:.35s;
+}
+.cut-btn:hover{transform:translateY(-4px) scale(1.04);box-shadow:0 18px 48px rgba(233,160,184,.4)}
+.cut-btn:active{transform:scale(.97)}
+.cut-btn:disabled{opacity:.7;cursor:default;transform:none}
+
+/* ========== ADVANCED AIR FLOW ========== */
+.air-stream{
+  position:absolute;left:-160px;top:140px;width:220px;height:120px;
+  z-index:14;pointer-events:none;opacity:0;
+}
+.air-particle{
+  position:absolute;border-radius:50%;
+  background:rgba(255,255,255,.85);
+  filter:blur(1.2px);
+  opacity:0;
+}
+.air-stream.blow .air-particle{animation:airParticle 1.35s cubic-bezier(.25,.7,.2,1) forwards}
+@keyframes airParticle{
+  0%{transform:translateX(0) scale(.4);opacity:0}
+  12%{opacity:.9}
+  70%{opacity:.55}
+  100%{transform:translateX(280px) scale(1.6);opacity:0}
+}
+/* wavy air lines */
+.air-line{
+  position:absolute;left:0;height:3px;border-radius:4px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);
+  filter:blur(.6px);opacity:0;
+}
+.air-stream.blow .air-line{animation:airLine 1.25s cubic-bezier(.2,.75,.25,1) forwards}
+@keyframes airLine{
+  0%{transform:translateX(0) scaleX(.3);opacity:0}
+  15%{opacity:.85}
+  75%{opacity:.5}
+  100%{transform:translateX(260px) scaleX(1.4);opacity:0}
+}
+
+/* ========== BETTER KNIFE ========== */
+.knife{
+  position:absolute;z-index:13;opacity:0;
+  width:145px;height:18px;top:40px;right:8%;
+  transform:rotate(-52deg);
+  filter:drop-shadow(2px 4px 6px rgba(0,0,0,.35));
+}
+.knife-blade{
+  position:absolute;left:0;top:3px;width:105px;height:12px;
+  background:linear-gradient(180deg,#f8f8f8 0%,#d0d0d0 40%,#a8a8a8 100%);
+  clip-path:polygon(0 20%,100% 0,100% 100%,0 80%);
+  border-radius:0 2px 2px 0;
+}
+.knife-blade::after{
+  content:"";position:absolute;top:0;left:0;right:0;height:40%;
+  background:linear-gradient(180deg,rgba(255,255,255,.7),transparent);
+}
+.knife-handle{
+  position:absolute;right:0;top:0;width:42px;height:18px;
+  background:linear-gradient(180deg,#8b4513,#5c2e0a);
+  border-radius:3px 6px 6px 3px;
+  box-shadow:inset 0 2px 3px rgba(255,255,255,.25);
+}
+.knife-handle::before{
+  content:"";position:absolute;left:6px;top:4px;width:6px;height:10px;
+  background:#3a1c06;border-radius:1px;
+}
+.knife.cutting{opacity:1;animation:knifeCut 1.35s cubic-bezier(.2,.75,.25,1) forwards}
+@keyframes knifeCut{
+  0%{top:40px;right:8%;transform:rotate(-52deg);opacity:1}
+  35%{top:155px;right:32%;transform:rotate(-8deg)}
+  55%{top:175px;right:34%;transform:rotate(4deg)}
+  100%{top:230px;right:36%;transform:rotate(12deg);opacity:0}
+}
+
+/* Sparkles */
+.sparkles{position:absolute;inset:0;z-index:11;pointer-events:none}
+.sparkle{position:absolute;color:#fce4ec;font-size:16px;animation:sparkle 1.3s ease-out forwards;text-shadow:0 0 8px rgba(255,200,220,.6)}
+@keyframes cakeFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes candleSway{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}
+@keyframes smokeRise{to{opacity:0;transform:translate(-30px,-70px) scale(3.5)}}
+@keyframes flameDance{to{transform:translateX(-50%) scale(1.12) rotate(4deg)}}
+@keyframes berryPulse{50%{transform:scale(1.14)}}
+@keyframes sparkle{0%{opacity:0;transform:scale(.2) translateY(8px)}25%{opacity:1}100%{opacity:0;transform:scale(1.25) translateY(-55px) rotate(25deg)}}
+
+@media(max-width:600px){
+  .cake-scene{height:390px;padding-bottom:68px}
+  .cake{width:280px;height:190px}
+  .cake-layer{height:52px}.layer2{top:52px}.layer3{top:104px;height:66px}
+  .r1{top:46px}.r2{top:98px}
+  .candle{top:42px;width:12px;height:60px}.c2{top:34px;height:66px}
+  .c1{left:26%}.c2{left:45%}.c3{right:24%}
+  .cut-btn{font-size:.72rem;padding:13px 24px}
+  .knife{right:2%;width:120px}
+}
+
+/* ========== CARD ========== */
+.card-wrap{width:min(720px,94vw);max-height:82vh;overflow:auto;padding:5px;scrollbar-width:none}
+.card{position:relative;padding:48px clamp(25px,6vw,70px);border:1px solid rgba(255,255,255,.16);border-radius:30px;background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.045));backdrop-filter:blur(24px);box-shadow:0 30px 100px rgba(0,0,0,.45);text-align:center}
+.card:before{content:"“";position:absolute;top:10px;left:24px;font:100px "Cormorant Garamond";color:rgba(233,160,184,.22)}
+.card h2{font:600 3rem "Cormorant Garamond";color:#f2c2d0;margin-bottom:18px}
+.card-text{font:400 1.08rem/2 "Cormorant Garamond";color:#f8e7eb;white-space:pre-line}
+.signature{margin:25px 0 28px;color:#e5a9ba;font:italic 1.8rem "Cormorant Garamond"}
+
+.card-cover{cursor:pointer;min-height:330px;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:.6s}
+.card-cover h2{font:600 3rem "Cormorant Garamond";color:#f2c2d0;margin:12px 0}
+.card-cover p{color:#d8c2c9;margin-bottom:22px}
+.cover-heart{font:5rem "Cormorant Garamond";color:#e9a0b8;animation:coverHeart 1.5s ease-in-out infinite}
+.tap-hint{font-size:.68rem;letter-spacing:.24em;color:#cdaeb9}
+.card-inside{display:none;animation:letterReveal .9s cubic-bezier(.2,.8,.2,1) forwards}
+.card.opened .card-cover{display:none}
+.card.opened .card-inside{display:block}
+@keyframes coverHeart{50%{transform:scale(1.15);text-shadow:0 0 35px rgba(233,160,184,.5)}}
+@keyframes letterReveal{from{opacity:0;transform:translateY(25px) scale(.97)}to{opacity:1;transform:none}}
+@media(max-width:600px){
+  .card-cover{min-height:280px}.card-cover h2{font-size:2.5rem}.cover-heart{font-size:4.2rem}
+}
+
+/* ========== MEMORIES GALLERY – improved ========== */
+.gallery-title{font:600 clamp(2.5rem,6vw,5rem) "Cormorant Garamond";margin-bottom:12px}
+.gallery-sub{color:#cdb9c0;margin-bottom:28px;font-size:.85rem;letter-spacing:.12em}
+.photo-grid{
+  width:min(980px,94vw);
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+}
+.photo-card{
+  position:relative;overflow:hidden;border-radius:18px;
+  border:1px solid rgba(255,255,255,.18);
+  background:#1e1016;
+  aspect-ratio:4/5;
+  opacity:0;transform:translateY(28px) scale(.95);
+  transition:opacity .75s ease, transform .75s cubic-bezier(.2,.8,.2,1);
+  box-shadow:0 12px 32px rgba(0,0,0,.35);
+}
+.photo-card.reveal{opacity:1;transform:none}
+.photo-card img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform 1.1s ease, filter .8s;
+  filter:saturate(.88) contrast(.96) brightness(.97);
+}
+.photo-card:hover img{transform:scale(1.07);filter:saturate(1.05) contrast(1) brightness(1)}
+.photo-caption{
+  position:absolute;left:0;right:0;bottom:0;
+  padding:40px 14px 14px;
+  background:linear-gradient(transparent,rgba(8,4,6,.88));
+  font-family:"Cormorant Garamond";font-size:1.2rem;
+  color:#f5e0e6;letter-spacing:.02em;
+  transform:translateY(6px);opacity:.95;
+  transition:transform .4s;
+}
+.photo-card:hover .photo-caption{transform:translateY(0)}
+
+.heart{position:fixed;bottom:-30px;color:#e9a0b8;opacity:.45;animation:rise linear infinite;z-index:2}
+@keyframes rise{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+@media(max-width:700px){
+  .orbit{width:300px;height:300px}
+  .photo-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .photo-card{aspect-ratio:3/4}
+  .card{padding:38px 22px}.card-text{font-size:1rem;line-height:1.8}
+}
+@media(max-width:420px){
+  .photo-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<div class="noise"></div>
+<div id="hearts"></div>
+
+<section class="section active" id="stage-start">
+  <div class="orbit"></div>
+  <div class="eyebrow">A little something for Mishal, made with love</div>
+  <h1 class="hero-title">For you,<span>my love Mishal.</span></h1>
+  <p class="hero-sub">A tiny journey through our beautiful moments.</p>
+  <button class="start-btn" onclick="startMusic(); goToStage('stage-balloons')">Begin the story&nbsp; ♡</button>
+</section>
+
+<section class="section" id="stage-balloons">
+  <div class="balloon-title"><div class="eyebrow">Chapter I</div><h2>Make a wish.</h2><p>Pop every little heart to continue.</p></div>
+  <div class="balloon-container" id="balloonContainer"></div>
+</section>
+
+<section class="section" id="stage-cake">
+  <div class="eyebrow">Chapter II</div>
+  <div class="cake-instruction" id="cakeInstruction">Make a wish · tap the button · let the magic happen</div>
+  <div class="cake-scene">
+    <div class="air-stream" id="airStream"></div>
+    <div class="sparkles" id="cakeSparkles"></div>
+    <div class="knife" id="knife">
+      <div class="knife-blade"></div>
+      <div class="knife-handle"></div>
+    </div>
+    <div class="candle c1"><div class="flame" id="flame1"></div><div class="smoke"></div></div>
+    <div class="candle c2"><div class="flame" id="flame2"></div><div class="smoke"></div></div>
+    <div class="candle c3"><div class="flame" id="flame3"></div><div class="smoke"></div></div>
+    <div class="cake">
+      <div class="cake-top">
+        <span class="berry b1"></span>
+        <span class="berry b2"></span>
+        <span class="berry b3"></span>
+        <span class="berry b4"></span>
+      </div>
+      <div class="cream-drip d1"></div>
+      <div class="cream-drip d2"></div>
+      <div class="cream-drip d3"></div>
+      <div class="cream-drip d4"></div>
+      <div class="frost-ridge r1"></div>
+      <div class="frost-ridge r2"></div>
+      <div class="cake-body">
+        <div class="cake-layer layer1"></div>
+        <div class="cake-layer layer2"></div>
+        <div class="cake-layer layer3"></div>
+      </div>
+      <div class="cake-slice" id="cakeSlice"></div>
+    </div>
+    <div class="cake-plate"></div>
+    <button class="cut-btn" id="cutBtn" onclick="cutCake()">♡ Cut the Cake ♡</button>
+  </div>
+</section>
+
+<section class="section" id="stage-card">
+  <div class="card-wrap">
+    <div class="card" id="loveCard">
+      <div class="card-cover" id="cardCover" onclick="openLoveCard()">
+        <div class="eyebrow">Chapter III</div>
+        <div class="cover-heart">♡</div>
+        <h2>Something for Mishal</h2>
+        <p>Tap the card to open it</p>
+        <span class="tap-hint">OPEN WITH LOVE · ✦</span>
+      </div>
+      <div class="card-inside" id="cardInside">
+      <div class="eyebrow">Chapter III · from my heart</div>
+      <h2>For You, Mishal ♡</h2>
+      <p class="card-text">allah tumhay khush rakhay hamesha tumharey sath jo past main huwa wo sai nai tha but uski waja sey tum apni real muskhurahat mat chuphao tum iek hera ho mera meri zindagi ho tou bas mera sath do aur iek zindagi hai isko khulkay jiyo enjoy karo aur tumhara aj special day hai but main chata tumhay roz special feel karwao mera bas chaly tou main tumhay duniya ki har khush lakay dydu my janww meri muni meri kaki aur allah tumhay hamesha khush rakhy jahan bhi rakhay main har jaga tumharey sath khra hu by jighak yaad karlyna apny is banday ko allah tumhay sari khushiyan dey aur hosakta ho tou meri umar bhi tumhay lag jaye i love you janww</p>
+      <div class="signature">Always yours, Mishal.</div>
+      <button class="next-btn" onclick="goToStage('stage-gallery')">Our memories&nbsp; →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="stage-gallery">
+  <div class="eyebrow">Chapter IV</div>
+  <h2 class="gallery-title">Precious memories</h2>
+  <p class="gallery-sub">Every picture holds a little piece of us.</p>
+  <div class="photo-grid">
+    <div class="photo-card" style="transition-delay:0.0s">
+      <img src="https://i.postimg.cc/sgg9npqJ/IMG-20260820-WA0113.jpg" alt="Memory 1" loading="lazy">
+      <div class="photo-caption">A beautiful moment</div>
+    </div>
+    <div class="photo-card" style="transition-delay:0.1s">
+      <img src="https://i.postimg.cc/RFgvTxtS/IMG-20260820-WA0112.jpg" alt="Memory 2" loading="lazy">
+      <div class="photo-caption">That smile</div>
+    </div>
+    <div class="photo-card" style="transition-delay:0.2s">
+      <img src="https://i.postimg.cc/nLkxHfT6/IMG-20260820-WA0110.jpg" alt="Memory 3" loading="lazy">
+      <div class="photo-caption">Together</div>
+    </div>
+    <div class="photo-card" style="transition-delay:0.3s">
+      <img src="https://i.postimg.cc/9XShXptf/IMG-20260820-WA0111.jpg" alt="Memory 4" loading="lazy">
+      <div class="photo-caption">Pure happiness</div>
+    </div>
+    <div class="photo-card" style="transition-delay:0.4s">
+      <img src="https://i.postimg.cc/cJsqk5ZD/IMG-20260820-WA0109.jpg" alt="Memory 5" loading="lazy">
+      <div class="photo-caption">My favorite</div>
+    </div>
+    <div class="photo-card" style="transition-delay:0.5s">
+      <img src="https://i.postimg.cc/pr535wYX/IMG-20260820-WA0108.jpg" alt="Memory 6" loading="lazy">
+      <div class="photo-caption">Forever & always</div>
+    </div>
+  </div>
+</section>
+
+<audio id="bgMusic" src="song.mp3" loop preload="auto" playsinline></audio>
+
+<script>
+let remaining=6, cakeDone=false;
+const music=document.getElementById('bgMusic');
+
+function startMusic(){
+  if(!music) return;
+  try {
+    music.muted = false;
+    music.volume = 0.55;
+    const p = music.play();
+    if(p !== undefined){
+      p.then(()=>{ console.log("Music playing"); })
+       .catch(err=>{ console.log("Play blocked, will retry on next click", err); });
+    }
+  } catch(e){ console.log(e); }
+}
+
+// Unlock audio on first user gesture (required by browsers + GitHub Pages)
+function unlockAudio(){
+  startMusic();
+  // Keep trying a few times in case of slow load
+  setTimeout(startMusic, 300);
+  setTimeout(startMusic, 800);
+}
+['click','touchstart','keydown','pointerdown'].forEach(evt=>{
+  document.addEventListener(evt, unlockAudio, {once:true, passive:true});
+});
+document.addEventListener('visibilitychange', ()=>{
+  if(!document.hidden) startMusic();
+});
+
+// Also try when the audio is ready
+music.addEventListener('canplaythrough', ()=>{ /* ready */ }, {once:true});
+
+function goToStage(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if(id==='stage-balloons') spawnBalloons();
+  if(id==='stage-gallery') document.querySelectorAll('.photo-card').forEach(c=>c.classList.add('reveal'));
+}
+
+function spawnBalloons(){
+  const box=document.getElementById('balloonContainer'); box.innerHTML=''; remaining=6;
+  const colors=['#d98da8','#a77b9e','#d6a0b5','#bc7894','#e4b4c2','#91627b'];
+  const pos=[[12,34],[31,24],[52,32],[72,23],[23,61],[67,61]];
+  pos.forEach((p,i)=>{
+    const b=document.createElement('div'); b.className='balloon';
+    b.style.left=p[0]+'%'; b.style.top=p[1]+'%'; b.style.background=colors[i];
+    b.style.animationDelay=(i*.18)+'s';
+    b.onclick=()=>{
+      if(b.classList.contains('popped')) return;
+      b.classList.add('popped'); remaining--;
+      if(remaining===0) setTimeout(()=>goToStage('stage-cake'),650);
+    };
+    box.appendChild(b);
+  });
+}
+
+function openLoveCard(){
+  const card=document.getElementById('loveCard');
+  card.classList.add('opened');
+  startMusic();
+  setTimeout(startMusic, 200);
+}
+
+function createCakeSparkles(){
+  const box=document.getElementById('cakeSparkles');
+  box.innerHTML='';
+  for(let i=0;i<28;i++){
+    const x=document.createElement('span');
+    x.className='sparkle'; x.textContent=Math.random()>.55?'✦':'♡';
+    x.style.left=(12+Math.random()*76)+'%';
+    x.style.top=(8+Math.random()*55)+'%';
+    x.style.animationDelay=(Math.random()*.55)+'s';
+    x.style.fontSize=(12+Math.random()*14)+'px';
+    box.appendChild(x);
+  }
+}
+
+function buildAirStream(){
+  const stream=document.getElementById('airStream');
+  stream.innerHTML='';
+  // wavy lines
+  for(let i=0;i<5;i++){
+    const line=document.createElement('div');
+    line.className='air-line';
+    line.style.top=(18+i*18)+'px';
+    line.style.width=(90+Math.random()*70)+'px';
+    line.style.animationDelay=(i*0.07)+'s';
+    stream.appendChild(line);
+  }
+  // particles
+  for(let i=0;i<18;i++){
+    const p=document.createElement('div');
+    p.className='air-particle';
+    p.style.top=(10+Math.random()*90)+'px';
+    p.style.left=(Math.random()*40)+'px';
+    p.style.width=p.style.height=(3+Math.random()*5)+'px';
+    p.style.animationDelay=(Math.random()*0.35)+'s';
+    stream.appendChild(p);
+  }
+}
+
+function cutCake(){
+  if(cakeDone)return; cakeDone=true;
+
+  const btn=document.getElementById('cutBtn');
+  const instruction=document.getElementById('cakeInstruction');
+  const air=document.getElementById('airStream');
+  const knife=document.getElementById('knife');
+  const slice=document.getElementById('cakeSlice');
+
+  btn.disabled=true;
+  btn.textContent='♡ Making a wish... ♡';
+  instruction.textContent='A gentle breeze for the candles...';
+
+  buildAirStream();
+  air.classList.remove('blow');
+  void air.offsetWidth;
+  air.classList.add('blow');
+
+  // Blow out candles
+  setTimeout(()=>{
+    ['flame1','flame2','flame3'].forEach(id=>{
+      document.getElementById(id).classList.add('blown');
+    });
+    document.querySelectorAll('.smoke').forEach((x,i)=>{
+      x.style.opacity='.7';
+      x.style.animation=`smokeRise 1.8s ${i*.14}s forwards`;
+    });
+    instruction.textContent='The candles are out... now for the cake ✨';
+    createCakeSparkles();
+  },980);
+
+  // Knife comes in
+  setTimeout(()=>{
+    instruction.textContent='Cutting the cake with love...';
+    knife.classList.add('cutting');
+  },1650);
+
+  // Slice separates
+  setTimeout(()=>{
+    slice.classList.add('cut');
+    createCakeSparkles();
+  },2400);
+
+  // Go to card
+  setTimeout(()=>{
+    goToStage('stage-card');
+  },3600);
+}
+
+for(let i=0;i<18;i++){
+  const h=document.createElement('div'); h.className='heart'; h.textContent='♡';
+  h.style.left=Math.random()*100+'%'; h.style.fontSize=(12+Math.random()*18)+'px';
+  h.style.animationDuration=(8+Math.random()*9)+'s'; h.style.animationDelay=(-Math.random()*12)+'s';
+  document.getElementById('hearts').appendChild(h);
+}
+</script>
+</body>
+</html>
